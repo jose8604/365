@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#18352b"><title>365 · Nuestro año</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#18352b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="365"><link rel="manifest" href="./manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><title>365 · Nuestro año</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--g:#18352b;--g2:#315744;--cream:#f7f3e9;--paper:#fffdf7;--ink:#24352c;--muted:#758278;--line:#e4e6dc;--gold:#d8a94b}
@@ -74,4 +74,4 @@ function renderChallenges(){$('challengeList').innerHTML=challenges.length?chall
 function renderHabits(){$('habitList').innerHTML=habits.length?habits.map(h=>`<div class="item"><button class="tick ${h.done?'done':''}" onclick="update('habits','${h.id}',{done:${!h.done}})">${h.done?'✓':''}</button><div class="itemmain"><b>${esc(h.name)}</b><small>${h.done?'Hecho':'Pendiente'}</small></div><button class="x" onclick="remove('habits','${h.id}')">×</button></div>`).join(''):'<div class="empty">Añadid hábitos que queráis repetir durante el año.</div>'}
 function renderMemories(){$('memoryList').innerHTML=memories.length?memories.map(m=>`<div class="challenge"><div style="flex:1"><b>♡ ${esc(m.name)}</b><small>${esc(m.date||'')}</small></div><button class="x" onclick="remove('memories','${m.id}')">×</button></div>`).join(''):'<div class="empty">Aquí guardaréis viajes, citas y momentos especiales.</div>'}
 init();
-</script></body></html>
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("./service-worker.js").catch(err=>console.error("No se pudo registrar la aplicación:",err));});}</script></body></html>
