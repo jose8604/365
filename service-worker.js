@@ -1,4 +1,4 @@
-const CACHE_NAME = "365-shell-v3";
+const CACHE_NAME = "365-shell-v4";
 const APP_FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./logo.webp"];
 
 self.addEventListener("install", event => {
